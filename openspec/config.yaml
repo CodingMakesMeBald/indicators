@@ -1,0 +1,28 @@
+schema: spec-driven
+
+context: |
+  Tech stack: C++17, Header-only library (indicators)
+  Build tool: CMake
+  Testing: Terminal manual verification & official examples
+  Code constraint: Only modify include/indicators/setting.hpp (add show_speed enum entry + option::ShowSpeed alias) and include/indicators/progress_bar.hpp (Settings tuple, constructor default, save_start_time trigger, get_postfix_text render branch, last_speed_text_ member); include/indicators/details/stream_helper.hpp optional only for a speed-formatting helper; DO NOT create new .cpp or new third-party dependency
+  API constraint: Maintain full backward compatibility for all public APIs
+  Experiment constraint: Lock SDD before generating code, only evaluate first-round LLM output
+
+rules:
+  proposal:
+    - Clearly define scope and out-of-scope feature boundary
+    - Describe terminal output string format
+  specs:
+    - Functional test cases use Given/When/Then format
+    - Enumerate all boundary conditions explicitly
+  design:
+    - Explicitly list all ProgressBar class member changes
+    - Document the throughput calculation (items processed per second of elapsed time) and the division-by-zero guard (no elapsed time yet, or no progress yet)
+  tasks:
+    - Follow indicator namespace and existing coding style
+
+target_agent: claude-code
+work_mode: brownfield
+strict_spec_enforce: true
+git_baseline_auto: true
+language: cpp
