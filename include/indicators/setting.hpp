@@ -88,6 +88,7 @@ enum class ProgressBarOption {
   show_percentage,
   show_elapsed_time,
   show_remaining_time,
+  show_speed,
   saved_start_time,
   foreground_color,
   spinner_show,
@@ -203,6 +204,7 @@ using Completed = details::BooleanSetting<details::ProgressBarOption::completed>
 using ShowPercentage = details::BooleanSetting<details::ProgressBarOption::show_percentage>;
 using ShowElapsedTime = details::BooleanSetting<details::ProgressBarOption::show_elapsed_time>;
 using ShowRemainingTime = details::BooleanSetting<details::ProgressBarOption::show_remaining_time>;
+using ShowSpeed = details::BooleanSetting<details::ProgressBarOption::show_speed>;
 using SavedStartTime = details::BooleanSetting<details::ProgressBarOption::saved_start_time>;
 using ForegroundColor = details::Setting<Color, details::ProgressBarOption::foreground_color>;
 using ShowSpinner = details::BooleanSetting<details::ProgressBarOption::spinner_show>;

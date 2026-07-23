@@ -30,6 +30,7 @@ class ProgressBar {
                  option::Remainder, option::MaxPostfixTextLen,
                  option::Completed, option::ShowPercentage,
                  option::ShowElapsedTime, option::ShowRemainingTime,
+                 option::ShowSpeed,
                  option::SavedStartTime, option::ForegroundColor,
                  option::FontStyles, option::MinProgress, option::MaxProgress,
                  option::ProgressType, option::Stream>;
@@ -68,6 +69,8 @@ public:
                 option::ShowElapsedTime{false}, std::forward<Args>(args)...),
             details::get<details::ProgressBarOption::show_remaining_time>(
                 option::ShowRemainingTime{false}, std::forward<Args>(args)...),
+            details::get<details::ProgressBarOption::show_speed>(
+                option::ShowSpeed{false}, std::forward<Args>(args)...),
             details::get<details::ProgressBarOption::saved_start_time>(
                 option::SavedStartTime{false}, std::forward<Args>(args)...),
             details::get<details::ProgressBarOption::foreground_color>(
@@ -210,7 +213,9 @@ private:
         get_value<details::ProgressBarOption::saved_start_time>();
     auto &show_remaining_time =
         get_value<details::ProgressBarOption::show_remaining_time>();
-    if ((show_elapsed_time || show_remaining_time) && !saved_start_time) {
+    auto &show_speed = get_value<details::ProgressBarOption::show_speed>();
+    if ((show_elapsed_time || show_remaining_time || show_speed) &&
+        !saved_start_time) {
       start_time_point_ = std::chrono::high_resolution_clock::now();
       saved_start_time = true;
     }
@@ -270,6 +275,23 @@ private:
     } else {
       if (get_value<details::ProgressBarOption::show_elapsed_time>())
         os << "]";
+    }
+
+    if (get_value<details::ProgressBarOption::show_speed>()) {
+      const auto type = get_value<details::ProgressBarOption::progress_type>();
+      const size_t items_processed =
+          (type == ProgressType::decremental)
+              ? (progress_ <= max_progress ? (max_progress - progress_)
+                                           : size_t{0})
+              : progress_;
+      const double seconds = static_cast<double>(elapsed_.count()) / 1e9;
+      const double speed =
+          (seconds > 0.0 && items_processed > 0)
+              ? (static_cast<double>(items_processed) / seconds)
+              : 0.0;
+      std::ostringstream speed_stream;
+      speed_stream << std::fixed << std::setprecision(1) << speed << " it/s";
+      os << " " << speed_stream.str();
     }
 
     os << " " << get_value<details::ProgressBarOption::postfix_text>();
