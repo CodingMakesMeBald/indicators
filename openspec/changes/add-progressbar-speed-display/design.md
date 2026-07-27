@@ -9,7 +9,7 @@
 ## Goals / Non-Goals
 
 Goals: 加 `option::ShowSpeed`，输出 `X.X it/s`，默认关；复用已有计时。
-Non-Goals: 可配置单位；速率平滑；改其他进度组件；加 `.cpp` 或依赖；固定括号位置格式与完成冻结（deferred 至 P1）。
+Non-Goals: 可配置单位；速率平滑；改其他进度组件；加 `.cpp` 或依赖；固定括号位置格式与完成冻结（deferred 至 P1）；不得引入 `last_speed_text_` 等冻结缓存字段（P1 deferred，本变更不实现）。
 
 ## Decisions
 

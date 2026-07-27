@@ -7,7 +7,7 @@
 ## 2. 吞吐计算
 
 - [ ] 2.1 按「每秒已处理项数」计算吞吐
-- [ ] 2.2 对递减进度反映已处理项数，而非原始递减值
+- [ ] 2.2 对递减进度，已处理项数 = `max_progress - progress_`（不得直接用 `progress_`）
 - [ ] 2.3 除零防护（尚无已耗时或已处理项数时）保证不崩溃
 - [ ] 2.4 格式化为保留 1 位小数的 `X.X it/s`，大吞吐不换算 K/M
 
@@ -21,3 +21,4 @@
 - [ ] 4.2 人工验证 `specs/progressbar-speed-display/spec.md` 全部 GIVEN/WHEN/THEN 场景
 - [ ] 4.3 `openspec validate add-progressbar-speed-display` 无警告
 - [ ] 4.4 回归：关闭 `ShowSpeed` 时输出与未改动库逐字节一致
+- [ ] 4.5 确认未引入 `last_speed_text_` 等冻结缓存字段（P1 deferred，本变更不实现）
