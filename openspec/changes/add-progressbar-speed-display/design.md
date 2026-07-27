@@ -25,6 +25,16 @@ Alternatives: 专用速率时钟--多余状态，否决。
 Rationale: 1 位小数跟 `tqdm` 一致，好认也好测；除零取 `0.0 it/s` 比留空或崩溃更稳。
 Alternatives: 自适应有效数字 / 自动换算 K-M / 除零时崩溃--都更复杂或更危险，否决。
 
+### Decision 4: 选项放置位置
+`ShowSpeed` 在 `ProgressBarOption` 枚举、`Settings` 元组、构造初始化列表中，统一放在 `ShowRemainingTime` 之后、`SavedStartTime` 之前（与时间相关选项相邻成组）。
+Rationale: 与既有 `ShowElapsedTime`/`ShowRemainingTime` 时间选项成组，便于阅读维护，遵循库内惯例。
+Alternatives: 放在末尾(`Stream` 后)--功能等价但与时间选项分散，否决。
+
+### Decision 5: 秒数转换与字符串构造
+已耗时长转秒用 `static_cast<double>(elapsed_.count()) / 1e9`（纳秒数除以 1e9）；速率文本用 `std::ostringstream` 拼接。
+Rationale: 与库内既有计时渲染写法一致，统一惯例。
+Alternatives: `std::chrono::duration<double>` 转换 / `std::stringstream`--功能等价，为统一写法选定前者。
+
 ## Risks
 
 - 速率会抖（单点算）--MVP 接受，以后可加 EMA。
