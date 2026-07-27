@@ -212,7 +212,7 @@ private:
         get_value<details::ProgressBarOption::saved_start_time>();
     auto &show_remaining_time =
         get_value<details::ProgressBarOption::show_remaining_time>();
-    if ((show_elapsed_time || show_remaining_time) && !saved_start_time) {
+    if ((show_elapsed_time || show_remaining_time || get_value<details::ProgressBarOption::show_speed>()) && !saved_start_time) {
       start_time_point_ = std::chrono::high_resolution_clock::now();
       saved_start_time = true;
     }
